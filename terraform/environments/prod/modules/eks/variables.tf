@@ -16,6 +16,11 @@ variable "vpc_id" {
   type        = string
 }
 
+variable "terraform_role_arn" {
+  description = "IAM role used by Terraform to manage this EKS cluster."
+  type        = string
+}
+
 variable "subnet_ids" {
   description = "Subnet IDs for the EKS cluster and node group (public subnets for free-tier/no-NAT setup)"
   type        = list(string)

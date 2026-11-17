@@ -33,14 +33,12 @@ resource "aws_ce_anomaly_monitor" "service_monitor" {
 resource "aws_ce_anomaly_subscription" "alerts" {
   count = var.alert_email != "" ? 1 : 0
 
-  name      = "${var.project_tag}-anomaly-alerts"
+  name = "${var.project_tag}-anomaly-alerts"
   threshold_expression {
-    and {
-      dimension {
-        key           = "ANOMALY_TOTAL_IMPACT_ABSOLUTE"
-        values        = ["5"]
-        match_options = ["GREATER_THAN_OR_EQUAL"]
-      }
+    dimension {
+      key           = "ANOMALY_TOTAL_IMPACT_ABSOLUTE"
+      values        = ["5"]
+      match_options = ["GREATER_THAN_OR_EQUAL"]
     }
   }
   frequency = "DAILY"

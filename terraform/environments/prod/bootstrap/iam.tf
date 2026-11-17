@@ -83,9 +83,12 @@ resource "aws_iam_role_policy" "terraform_networkpolicy" {
         "ec2:DescribeSecurityGroupRules",
         // NAT Gateway
         "ec2:CreateNatGateway",
+        "ec2:DescribeNatGateways",
+        "ec2:DeleteNatGateway",
         // EKS
         "eks:CreateCluster",
         "eks:DescribeCluster",
+        "eks:UpdateClusterConfig",
         "eks:DeleteCluster",
         "eks:CreateNodegroup",
         "eks:DescribeNodegroup",
@@ -94,6 +97,13 @@ resource "aws_iam_role_policy" "terraform_networkpolicy" {
         "eks:CreateAddon",
         "eks:DescribeAddon",
         "eks:DeleteAddon",
+        "eks:CreateAccessEntry",
+        "eks:DescribeAccessEntry",
+        "eks:DeleteAccessEntry",
+        "eks:ListAccessEntries",
+        "eks:AssociateAccessPolicy",
+        "eks:DisassociateAccessPolicy",
+        "eks:ListAssociatedAccessPolicies",
         // EKS Role
         "iam:CreateRole",
         "iam:GetRole",
@@ -113,16 +123,20 @@ resource "aws_iam_role_policy" "terraform_networkpolicy" {
         // FinOps
         "budgets:CreateBudget",
         "budgets:DescribeBudgets",
+        "budgets:ViewBudget",
         "budgets:ModifyBudget",
         "budgets:DeleteBudget",
+        "budgets:ListTagsForResource",
         "ce:CreateAnomalyMonitor",
         "ce:GetAnomalyMonitors",
+        "ce:ListTagsForResource",
         "ce:DeleteAnomalyMonitor",
         "ce:CreateAnomalySubscription",
         "ce:GetAnomalySubscriptions",
-        "ce:DeleteAnomalySubscription"
+        "ce:DeleteAnomalySubscription",
+        "logs:CreateLogGroup"
       ]
-      // To harden
+      // TODO harden
       Resource = "*"
     }]
   })
